@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Summary</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f7;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px #00000015;
+        }
+
+        h1 {
+            color: #234b70;
+            text-align: center;
+        }
+
+        .success {
+            color: green;
+            text-align: center;
+        }
+
+        p {
+            padding: 10px 0;
+            border-bottom: 1px solid #eeeeee;
+        }
+
+        a {
+            display: inline-block;
+            background-color: #234b70;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Registration Summary</h1>
+
+        <p class="success">
+            Registration submitted successfully!
+        </p>
+
+        <p>
+            <strong>Student Name:</strong>
+            {{ student.student_name }}
+        </p>
+
+        <p>
+            <strong>Student ID:</strong>
+            {{ student.student_id }}
+        </p>
+
+        <p>
+            <strong>Major:</strong>
+            {{ student.major }}
+        </p>
+
+        <p>
+            <strong>Class Standing:</strong>
+            {{ student.class_standing }}
+        </p>
+
+        <p>
+            <strong>Programming Languages:</strong>
+            {{ student.programming_languages|join:", "|default:"None" }}
+        </p>
+
+        <p>
+            <strong>Expected Graduation:</strong>
+            {{ student.graduation_year }}
+        </p>
+
+        <p>
+            <strong>Comments:</strong>
+            {{ student.comments|default:"No comments" }}
+        </p>
+
+        <a href="{% url 'registration' %}">
+            Back to Registration
+        </a>
+
+    </div>
+
+</body>
+</html>
